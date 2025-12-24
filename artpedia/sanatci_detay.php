@@ -1,15 +1,31 @@
+<?php 
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+include("db.baglanti.php");
+
+$gelen_id = isset($_GET['id']) ? (int)$_GET['id'] : 0; 
+
+$sorgu = $conn->prepare("SELECT * FROM sanatcilar WHERE id = ?");
+$sorgu->execute([$gelen_id]);
+$sanatci = $sorgu->fetch(PDO::FETCH_ASSOC);
+
+if(!$sanatci) { die("Sanatçı bulunamadı!"); }
+
+$yorum_sorgu = $conn->prepare("SELECT * FROM yorumlar WHERE icerik_id = ? AND kategori = 'sanatci' ORDER BY tarih DESC");
+$yorum_sorgu->execute([$gelen_id]);
+$yorumlar = $yorum_sorgu->fetchAll(PDO::FETCH_ASSOC);
+?>
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sanatçı Detayı - Artpedia</title>
-    <link rel="stylesheet" href="CSS/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title><?php echo htmlspecialchars($sanatci['ad']); ?> - Artpedia</title>
+    <link rel="stylesheet" href="CSS/style.css?v=<?php echo time(); ?>">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-
     <header>
         <div class="container">
             <h1 class="logo"><a href="index.php">Artpedia</a></h1>
@@ -22,125 +38,138 @@
                 </ul>
             </nav>
             <div class="header-actions">
-                <div class="search-box">
+                <div class="arama-kutusu">
                     <form action="arama_sonuclari.php" method="GET">
-                        <input type="text" name="query" placeholder="Ara...">
-                        <button type="submit" aria-label="Arama Yap">🔍</button>
+                      <input type="text" name="query" placeholder="Ara...">
+                      <button type="submit">🔍</button>
                     </form>
                 </div>
-                <a href="giris_yap.php" class="btn-outline">Giriş Yap</a>
-                <a href="uye_ol.php" class="btn-primary">Üye Ol</a>
+                <?php if(isset($_SESSION['user_id'])): ?>
+                    <div class="kullanici-menusu">
+                        <span class="kullanici-karsilama">👤 <?php echo htmlspecialchars($_SESSION['username']); ?></span>
+                        <a href="cikis_yap.php" class="kucuk-cikis-butonu">Çıkış Yap</a>
+                    </div>
+                <?php else: ?>
+                    <a href="giris_yap.php" class="btn-outline">Giriş Yap</a>
+                    <a href="uye_ol.php" class="btn-primary">Üye Ol</a>
+                <?php endif; ?>
             </div>
         </div>
     </header>
 
-    <main>
-        <section id="artist-detail-hero">
-            <div class="container">
-                <img src="images/sanatcilar/Pablo_picasso_1.jpg" alt="Pablo Picasso Portresi" class="artist-hero-image">
-                <h1 class="artist-name">Pablo Picasso</h1>
-                <p class="artist-lifespan">1881 - 1973</p>
-                <p class="artist-intro">Fransa'da yaşamış İspanyol ressam, heykeltıraş, sahne tasarımcısı, şair ve oyun yazarıdır. 20. yüzyıl sanatının en iyi bilinen isimlerindendir. Georges Braque ile birlikte kübizm akımının temelini atmış, asamblajı icat etmiş, kolajın icadında yer almış ve çok çeşitli tarzların gelişimine katkı vermiştir.</p>
+    <main class="page-top-margin">
+        <section id="artist-detail-header" class="container">
+            <h1 class="artist-main-title"><?php echo htmlspecialchars($sanatci['ad']); ?></h1>
+            <p class="artist-main-meta"><?php echo htmlspecialchars($sanatci['dogum_olum']); ?> | <?php echo htmlspecialchars($sanatci['akim']); ?></p>
+        </section>
+
+        <section class="container artist-detail-wrapper">
+            <div class="artist-image-box">
+                <img src="images/sanatcilar/<?php echo $sanatci['resim_yolu']; ?>" alt="Sanatçı">
+            </div>
+            <div class="artist-info-text">
+                <h2>Sanatçı Hakkında</h2>
+                <div class="bio-paragraph">
+                    <?php echo nl2br(htmlspecialchars($sanatci['biyografi'])); ?>
+                </div>
             </div>
         </section>
 
-   <!-- sanatçı detay bilgileri-->
-        <section id="artist-biography" class="container">
-            <div class="biography-content">
-                <h2>Biyografi</h2>
-                <p>Küçük yaşta resim yapmaya ressam ve resim öğretmeni babası tarafından yönlendirildi. Resim yeteneği kısa sürede keşfedildi ve 1895'te Güzel Sanatlar Okulu'na girdi. 1901 yılından itibaren anne soyadı olan Picasso'yu kullanmaya başladı. Eserleri İspanyol bir dergi olan Juventut'ta yayınlandı.</p>
-               
-                <p>En tanınmış eseri Alman hava kuvvetlerinin Guernica kasabasını bombalamasını anlatan Guernica adlı eseridir. Resim 1937'de yapılmıştır. Bu resim şu anda Madrid'de Reina Sofía Müzesinde bulunmaktadır. Picasso, bir sergisi sırasında kendisine, "Bu resmi siz mi yaptınız" diye soran bir Alman generaline, "Hayır, siz yaptınız" cevabını vermiştir. Bu resim Picasso'nun savaşa ve Guernica'nın bombalanmasına karşı duyduğu güçlü nefreti anlatmaktadır. Resimdeki insan ve hayvan figürleri acı, hüzün ve savaşa karşı duyulan nefreti yansıtmaktadır.</p>
-                
-                <p>
-                    En devrimci dönemi, Georges Braque ile birlikte geliştirdiği Kübizm'dir (1907-1914). Kübist eserlerde nesneler parçalara ayrılır, farklı açılardan aynı anda gösterilir ve geleneksel perspektif reddedilir. Bu akım, modern sanatta köklü değişikliklere yol açmıştır. "Avignonlu Kızlar" (Les Demoiselles d'Avignon) bu dönemin en bilinen eserlerinden biridir.
-                </p>
-                <p>
-                    Picasso, Kübizm'den sonra da farklı stiller ve tekniklerle denemeler yapmaya devam etti. Sürrealizm'den klasikçiliğe, neoklasizmden heykeltıraşlığa kadar birçok alanda eserler verdi. Savaşın yıkımını anlatan anti-savaş tablosu "Guernica" (1937), modern sanatın en güçlü politik ifadelerinden biri olarak kabul edilir.</p>
-                <p>Hayatındaki birkaç önemli kadından Marie-Thèrése Walter ve Jacqueline Roque intihar ettiler, Hohlova ve Dora Maar ise sinir krizleri yaşadılar. Oğlu Paulo depresyon sonucu alkolizmden öldü. Torunu Pablito da ressamın cenazesine katılmasına son nikahlı eşi Jacqueline Roque izin vermeyince aynı yıl klorak içerek intihar etti</p>
-           <p>Picasso'nun son vasiyetnamesine onu akıl sağlığı yerinde değilken yazdığı gerekçesiyle itiraz eden Françoise Gilot ile Jacqueline Roque arasındaki miras davası önce itiraz reddedilmekle birlikte sonunda Picasso'nun oğlu Paulo'nun ölümünden sonra, miras sahiplerinin Jacqueline ile birlikte Picasso'nun çocukları ve torunları Claude, Paloma, Maya, Bernard ve Marina Picasso olduğuna karar verildi.</p>
+        <section class="container artist-works-grid-section">
+    <h2 class="section-divider-title">Öne Çıkan Eserleri</h2>
+    <div class="artist-works-flex">
+        <?php
+        $sanatci_adi = trim($sanatci['ad']);
+
+        // Sanatçı adına göre eserleri getirir
+        $eser_sorgu = $conn->prepare("SELECT * FROM eserler WHERE TRIM(sanatci_adi) = ? LIMIT 4");
+        $eser_sorgu->execute([$sanatci_adi]);
+        
+        $eser_bulundu = false;
+        while ($eser = $eser_sorgu->fetch(PDO::FETCH_ASSOC)) {
+            $eser_bulundu = true;
+        ?>
+            <div class="mini-work-card">
+                <a href="eser_detay.php?id=<?php echo $eser['id']; ?>">
+                    <div class="mini-work-image-wrapper">
+                        <img src="images/eserler/<?php echo trim($eser['resim_yolu']); ?>" alt="<?php echo htmlspecialchars($eser['eser_adi']); ?>">
+                    </div>
+                    <div class="mini-work-info">
+                        <h4><?php echo htmlspecialchars($eser['eser_adi']); ?></h4>
+                        <p><?php echo htmlspecialchars($eser['tarih']); ?></p>
+                    </div>
+                </a>
+            </div>
+        <?php } 
+        
+        if (!$eser_bulundu) {
+            echo "<p class='no-comment-text'>Bu sanatçıya ait henüz bir eser eklenmemiş.</p>";
+        }
+        ?>
+    </div>
+</section>
+
+        <section class="yorum-alani-konteyner">
+            <h3 class="yorum-basligi-vurgu">Yorumlar (<?php echo count($yorumlar); ?>)</h3>
+            <div class="yorum-listeleme-bolgesi">
+                <?php if(count($yorumlar) > 0): ?>
+                    <?php foreach($yorumlar as $y): ?>
+                        <div class="yorum-karti-yeni">
+                            <div class="yorum-ust-bilgi">
+                                <strong>👤 <?php echo htmlspecialchars($y['kullanici_ad']); ?></strong>
+                                <span>🗓️ <?php echo date("d.m.Y H:i", strtotime($y['tarih'])); ?></span>
+                            </div>
+                            <div class="yorum-metni-icerik"><?php echo nl2br(htmlspecialchars($y['yorum_metni'])); ?></div>
+                        </div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <p class="no-comment-text">Henüz yorum yapılmamış. İlk yorumu siz yapın!</p>
+                <?php endif; ?>
             </div>
 
-            <div class="artist-featured-artworks">
-                <h3>Öne Çıkan Eserleri</h3>
-                <div class="artwork-grid-mini">
-                    <div class="artwork-item-mini">
-                        <a href="eser_detay.php?id=guerinca">
-                            <img src="images/eserler/küb_guernica.jpg" alt="Guernica">
-                            <h4>Guernica</h4>
-                        </a>
-                    </div>
-                 
-                 
-                    <div class="artwork-item-mini">
-                        <a href="eser_detay.php?id=mandolinli_kiz">
-                            <img src="images/eserler/küb_mandolinli_kiz.jpg" alt="Mandolinli Kız">
-              
-              
-                            <h4>Mandolinli Kız</h4>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <section id="artist-comments-section">
-                <h3>Yorumlar (0)</h3>
-                <div class="comments-list">
-                    
-                    
-                </div>
-
-                <div class="comment-form-container">
-                    <h3>Yorumunuzu Ekleyin</h3>
-                    <form action="#" method="POST" class="comment-form">
-                        <div class="form-group">
-                            <label for="comment-name">Adınız:</label>
-                            <input type="text" id="comment-name" name="name" required>
+            <?php if(isset($_SESSION['user_id'])): ?>
+                <div class="yorum-form-cercevesi">
+                    <h4 class="yorum-form-baslik">Yorumunuzu Ekleyin</h4>
+                    <form action="yorum_ekle.php" method="POST">
+                        <input type="hidden" name="icerik_id" value="<?php echo $sanatci['id']; ?>">
+                        <input type="hidden" name="kategori" value="sanatci">
+                        <div class="form-input-grup">
+                            <input type="text" class="input-salt-okunur" value="<?php echo htmlspecialchars($_SESSION['username']); ?>" readonly>
                         </div>
-                        <div class="form-group">
-                            <label for="comment-email">E-posta (Gizli Kalacaktır):</label>
-                            <input type="email" id="comment-email" name="email">
+                        <div class="form-input-grup">
+                            <textarea name="yorum" rows="5" class="form-textarea-elemani" placeholder="Düşüncelerinizi paylaşın..." required></textarea>
                         </div>
-                        <div class="form-group">
-                            <label for="comment-text">Yorumunuz:</label>
-                            <textarea id="comment-text" name="comment" rows="6" required></textarea>
-                        </div>
-                        <button type="submit" class="btn-primary">Yorum Yap</button>
+                        <button type="submit" class="yorum-gonder-butonu-buyuk">Yorumu Gönder</button>
                     </form>
                 </div>
-            </section>
+            <?php endif; ?>
         </section>
     </main>
-
-
-    <!-- Footer Bölümü -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section about-us">
-                    <h4>Artpedia</h4>
-                    <p>Sanatın dijital dünyadaki kalbi.</p>
-                </div>
-                <div class="footer-section quick-links">
-                    <h4>Hızlı Bağlantılar</h4>
-                    <ul>
-                        <li><a href="eserler.php">Eserler</a></li>
-                        <li><a href="sanatcilar.php">Sanatçılar</a></li>
-                        <li><a href="sanat_akimlari.php">Sanat Akımları</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section contact-info">
-                    <h4>Bize Ulaşın</h4>
-                    <p>E-posta: info@artpedia.com</p>
-                    <p>Telefon: +90 546 261 81 25</p>
-                </p>
-                </div>
+     <footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section about-us">
+                <h4>Artpedia</h4>
+                <p>Sanatın dijital dünyadaki kalbi.</p>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; <?php echo date("Y"); ?> Artpedia. Tüm Hakları Saklıdır.</p>
+            <div class="footer-section quick-links">
+                <h4>Hızlı Bağlantılar</h4>
+                <ul>
+                    <li><a href="eserler.php">Eserler</a></li>
+                    <li><a href="sanatcilar.php">Sanatçılar</a></li>
+                    <li><a href="sanat_akimlari.php">Sanat Akımları</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact-info">
+                <h4>Bize Ulaşın</h4>
+                <p>E-posta: info@artpedia.com</p>
+                <p>Telefon: +90 546 261 81 25</p>
             </div>
         </div>
-    </footer>
-
+        <div class="footer-bottom">
+            <p>&copy; <?php echo date("Y"); ?> Artpedia. Tüm Hakları Saklıdır.</p>
+        </div>
+    </div>
+</footer>
 </body>
 </html>

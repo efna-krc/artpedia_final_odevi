@@ -1,13 +1,21 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+include("db.baglanti.php"); 
+
+// Veritabanındaki tüm akımları çekiyoruz
+$sorgu = $conn->prepare("SELECT * FROM akimlar ORDER BY id DESC");
+$sorgu->execute();
+$akimlar = $sorgu->fetchAll(PDO::FETCH_ASSOC);
+?> 
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sanat Akımları - Artpedia</title>
-   
-          
-    
-    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/style.css?v=<?php echo time(); ?>">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -23,99 +31,55 @@
                     <li><a href="sanat_akimlari.php">Akımlar</a></li>
                 </ul>
             </nav>
+
             <div class="header-actions">
-                <div class="search-box">
+                <div class="arama-kutusu">
                     <form action="arama_sonuclari.php" method="GET">
-                        <input type="text" name="query" placeholder="Ara...">
-                        <button type="submit" aria-label="Arama Yap">🔍</button>
+                      <input type="text" name="query" placeholder="Ara...">
+                      <button type="submit">🔍</button>
                     </form>
                 </div>
-                <a href="giris_yap.php" class="btn-outline">Giriş Yap</a>
-                <a href="uye_ol.php" class="btn-primary">Üye Ol</a>
+              
+                <?php if(isset($_SESSION['user_id'])): ?>
+                    <div class="kullanici-menusu">
+                        <span class="kullanici-karsilama">👤 <?php echo htmlspecialchars($_SESSION['username']); ?></span>
+                        <a href="cikis_yap.php" class="kucuk-cikis-butonu">Çıkış Yap</a>
+                    </div>
+                <?php else: ?>
+                    <a href="giris_yap.php" class="btn-outline">Giriş Yap</a>
+                    <a href="uye_ol.php" class="btn-primary">Üye Ol</a>
+                <?php endif; ?>
             </div>
         </div>
     </header>
 
     <main>
         
+
         <section id="movement-gallery">
             <div class="container">
                 <div class="movement-grid">
-                   
-
-               <!-- akım kutularının başlangıcı-->
-                    <div class="movement-item">
-                        <a href="akim_detay.php?id=empresyonizm">
-                          
-                        <img src="images/eserler/emp_la_grande_jatte_adasinda_pazar_ogleden_sonrasi.webp" alt="Empresyonizm">
-                            <div class="movement-info">
-                                <h4>Empresyonizm</h4>
-                                <p>Işığın Güzel Yansımaları</p>
+                    <?php if($akimlar): ?>
+                        <?php foreach($akimlar as $akim): ?>
+                            <div class="movement-item">
+                                <a href="akim_detay.php?id=<?php echo $akim['id']; ?>">
+                                    <img src="images/eserler/<?php echo htmlspecialchars($akim['resim_yolu']); ?>" 
+                                         alt="<?php echo htmlspecialchars($akim['akim_adi']); ?>">
+                                    <div class="movement-info">
+                                        <h4><?php echo htmlspecialchars($akim['akim_adi']); ?></h4>
+                                        <p><?php echo htmlspecialchars($akim['donem']); ?></p>
+                                    </div>
+                                </a>
                             </div>
-                        </a>
-                    </div>
-
-                    <div class="movement-item">
-                        <a href="akim_detay.php?id=barok">
-                            <img src="images/eserler/barok_inci_küpeli_kız.jpg" alt="Barok">
-                            <div class="movement-info">
-                                <h4>Barok</h4>
-                                <p>Zengin ve Dramatik Sanat</p>
-                            </div>
-                        </a>
-                    </div>
-                    
-                    <div class="movement-item">
-                        <a href="akim_detay.php?id=surrealizm">
-                            <img src="images/eserler/sür_bellegin_azmi.jpg" alt="Sürrealizm">
-                            <div class="movement-info">
-                                <h4>Sürrealizm</h4>
-                                <p>Bilinçaltının Sınırsız Dünyası</p>
-                            </div>
-                        </a>
-                    </div>
-
-                    <div class="movement-item">
-                        <a href="akim_detay.php?id=kübizm">
-                            <img src="images/eserler/küb_mandolinli_kiz.jpg" alt="Kübizm">
-                            <div class="movement-info">
-                                <h4>Kübizm</h4>
-                                <p>Biçimin Parçalanması</p>
-                            </div>
-                        </a>
-                    </div>
-
-                    <div class="movement-item">
-                        <a href="akim_detay.php?id=sembolizm">
-                            <img src="images/eserler/sem_yarali_melek.jpg" alt="Sembolizm">
-                            <div class="movement-info">
-                                <h4>Sembolizm</h4>
-                                <p>Sembollerin Duygulara Yansıması</p>
-                            </div>
-                        </a>
-                    </div>
-
-                    <div class="movement-item">
-                        <a href="akim_detay.php?id=realizm">
-                            <img src="images/eserler/rea_uyuyan_orguci.jpg" alt="Realizm">
-                            <div class="movement-info">
-                                <h4>Realizm</h4>
-                                <p>Yaşamın En Sade Hali</p>
-                            </div>
-                        </a>
-                    </div>
-                   
-
-
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <p class="no-movements-alert">Henüz akım eklenmemiş.</p>
+                    <?php endif; ?>
                 </div>
             </div>
-
         </section>
     </main>
 
-
-
-    <!-- Footer Bölümü -->
     <footer>
         <div class="container">
             <div class="footer-content">

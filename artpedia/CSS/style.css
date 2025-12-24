@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -93,12 +94,14 @@ a:hover {
     transform: scale(1.05);
 }
 
+
+/* HEADER KISMI */   
 header {
     background-color: #2E4032;
     padding: 1.2rem 0;
-    border-bottom: 3px solid #8BC34A;
+    border-bottom: 3px solid #8BC34A; 
     position: relative;
-    z-index: 100;
+    z-index: 100; 
 }
 
 header .container {
@@ -153,12 +156,12 @@ header .logo a {
     align-items: center;
 }
 
-.search-box {
+.arama-kutusu {
     position: relative;
     margin-right: 20px;
 }
 
-.search-box input[type="text"] {
+.arama-kutusu input[type="text"] {
     padding: 8px 15px;
     border: 1px solid #5A7E68;
     border-radius: 20px;
@@ -169,17 +172,17 @@ header .logo a {
     transition: width 0.3s ease, border-color 0.3s ease;
 }
 
-.search-box input[type="text"]::placeholder {
+.arama-kutusu input[type="text"]::placeholder { 
     color: #666;
 }
 
-.search-box input[type="text"]:focus {
+.arama-kutusu input[type="text"]:focus {
     width: 240px;
     outline: none;
     border-color: #8BC34A;
 }
 
-.search-box button {
+.arama-kutusu button {
     background: none;
     border: none;
     color: #F5F0E1;
@@ -191,6 +194,46 @@ header .logo a {
     cursor: pointer;
 }
 
+.kullanici-menusu { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+}
+
+.kullanici-karsilama{ 
+    font-weight: 600; 
+    color: #ffffff; 
+    font-size: 14px; 
+}
+
+.kucuk-cikis-butonu { 
+    color: #e74c3c; 
+    text-decoration: none; 
+    border: 1px solid #e74c3c; 
+    padding: 4px 10px; 
+    border-radius: 4px; 
+    font-size: 12px; 
+    transition: 0.3s; 
+}
+
+.btn-logout-small:hover { 
+    background: #e74c3c; 
+    color: #fff; 
+}
+
+.success-banner { 
+    background: #d4edda; 
+    color: #155724; 
+    padding: 10px; 
+    text-align: center; 
+    border-bottom: 1px solid #c3e6cb; 
+    font-size: 14px; 
+}
+/* HEADER BİTİŞ */
+
+
+
+/*Ana sayfa*/
 
 #hero-showcase {
     position: relative;
@@ -214,19 +257,18 @@ header .logo a {
     filter: brightness(0.6) grayscale(0.1);
     transform: scale(1.02);
     transition: transform 0.5s ease-out;
+    z-index: 0;
 }
 
 #hero-showcase:hover .hero-bg {
     transform: scale(1.0);
 }
 
-
 .hero-content {
     position: relative;
     z-index: 1;
     max-width: 900px;
     padding: 20px;
-    border-radius: 10px;
 }
 
 .welcome-text {
@@ -247,6 +289,26 @@ header .logo a {
     color: #FDFBF5;
 }
 
+.btn-discover {
+    display: inline-block;
+    background-color: #8BC34A;
+    color: #fff;
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-discover:hover {
+    background-color: #7BB439;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(123, 180, 57, 0.4);
+}
+
+
+/* ÖNE ÇIKAN KOLEKSİYONLAR */
 
 #featured-collections {
     padding: 5rem 0;
@@ -291,22 +353,12 @@ header .logo a {
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
 }
 
-.collection-item a {
-    display: block;
-    color: inherit;
-    text-decoration: none;
-}
-
 .collection-item img {
     width: 100%;
-    height: 280px;
+    height: 350px; 
     object-fit: cover;
     display: block;
     transition: transform 0.4s ease-out;
-}
-
-.collection-item:hover img {
-    transform: scale(1.05);
 }
 
 .item-overlay {
@@ -314,55 +366,41 @@ header .logo a {
     bottom: 0;
     left: 0;
     width: 100%;
-    background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0));
+    background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0));
     color: #fff;
-    padding: 20px;
+    padding: 30px 20px 20px 20px;
     text-align: left;
-    transform: translateY(100%);
-    transition: transform 0.4s ease-out;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.4s ease-out;
 }
 
 .collection-item:hover .item-overlay {
     transform: translateY(0);
+    opacity: 1;
 }
 
 .item-overlay h4 {
     font-family: 'Montserrat', sans-serif;
     font-size: 1.6rem;
-    margin-bottom: 8px;
+    margin-bottom: 5px;
     color: #A3CC81;
 }
 
 .item-overlay p {
     font-size: 0.95rem;
-    color: #ccc;
+    color: #ddd;
 }
 
 
-#cta-explore {
-    background: linear-gradient(135deg, #3C5A4B, #2E4032);
-    padding: 6rem 0;
-    text-align: center;
-    color: #FDFBF5;
+@media (max-width: 768px) {
+    .hero-heading { font-size: 3rem; }
+    .section-title { font-size: 2.5rem; }
+    #hero-showcase { height: 500px; }
 }
 
-.cta-content {
-    max-width: 800px;
-    margin: auto;
-}
 
-.cta-content h3 {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 2.8rem;
-    margin-bottom: 20px;
-    color: #A3CC81;
-}
-
-.cta-content p {
-    font-size: 1.2rem;
-    margin-bottom: 30px;
-}
-
+/* FOOTER BÖLÜMÜ */
 
 footer {
     background-color: #2E4032;
@@ -406,9 +444,9 @@ footer {
     font-weight: 300;
 }
 
-.footer-section ul li a:hover {
+.footer-section ul li a:hover { 
     color: #A3CC81; 
-    text-decoration: underline;
+    text-decoration: underline; 
 }
 
 .social-links a {
@@ -438,94 +476,54 @@ footer {
     margin-top: 25px;
     color: #A3CC81; 
 }
+/* === Footer Bitiş === */
 
 
 
-#eserler-sayfasi-hero {
-    background-color: #5A7E68; 
-    color: #FDFBF5;
-    text-align: center;
-    padding: 80px 0;
-    margin-bottom: 3rem;
-}
-
-#eserler-sayfasi-hero .page-heading {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 4rem;
-    font-weight: 700;
-    margin-bottom: 20px;
-    color: #A3CC81;
-    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
-}
-
-#eserler-sayfasi-hero .page-intro {
-    font-size: 1.3rem;
-    max-width: 800px;
-    margin: 0 auto;
-    line-height: 1.6;
-}
+/*  ESERLER SAYFASI */
 
 #all-artworks {
-    padding: 3rem 0 5rem 0;
-    background-color: #FDFBF5; 
+    padding: 60px 0;
 }
 
 .artwork-gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 33px;
-    margin-bottom: 40px;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 30px;
 }
 
 .gallery-item {
-    background-color: #fff;
-    border-radius: 10px;
+    background: #fff;
+    border-radius: 15px;
     overflow: hidden;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
 }
 
 .gallery-item:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
-}
-
-.gallery-item a {
-    display: block;
-    color: inherit;
-    text-decoration: none;
+    transform: translateY(-5px);
 }
 
 .gallery-item img {
     width: 100%;
-    height: 250px;
+    height: 300px;
     object-fit: cover;
     display: block;
-    transition: transform 0.4s ease-out;
-}
-
-.gallery-item:hover img {
-    transform: scale(1.03);
 }
 
 .gallery-info {
-    padding: 20px 15px;
+    padding: 20px;
     text-align: center;
-    background-color: #fff;
 }
 
 .gallery-info h4 {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 1.4rem;
-    margin-bottom: 8px;
-    color: #3C5A4B;
-    font-weight: 600;
+    margin-bottom: 5px;
+    color: #333;
 }
 
 .gallery-info p {
-    font-size: 0.95rem;
-    color: #666;
-    font-weight: 400;
+    color: #777;
+    font-size: 0.9em;
 }
 
 @media (max-width: 768px) {
@@ -538,9 +536,6 @@ footer {
     .artwork-gallery-grid {
         grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
         gap: 23px;
-    }
-    .gallery-info h4 { 
-        font-size: 1.2rem;
     }
 }
 
@@ -558,30 +553,7 @@ footer {
 }
 
 
-
-#artists-hero {
-    background-color: #5A7E68;
-    color: #FDFBF5;
-    text-align: center;
-    padding: 80px 0;
-    margin-bottom: 3rem;
-}
-
-#artists-hero .page-heading {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 4rem;
-    font-weight: 700;
-    margin-bottom: 20px;
-    color: #A3CC81;
-    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
-}
-
-#artists-hero .page-intro {
-    font-size: 1.3rem;
-    max-width: 800px;
-    margin: 0 auto;
-    line-height: 1.6;
-}
+/* SANATÇILAR SAYFASI*/
 
 #artist-gallery {
     padding: 3rem 0 5rem 0;
@@ -675,30 +647,8 @@ footer {
     }
 }
 
-#movements-hero {
-    background-color: #5A7E68;
-    color: #FDFBF5;
-    text-align: center;
-    padding: 82px 0;
-    margin-bottom: 3rem;
-}
 
-#movements-hero .page-heading {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 4rem;
-    font-weight: 700;
-    margin-bottom: 20px;
-    color: #A3CC81;
-    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
-}
-
-#movements-hero .page-intro {
-    font-size: 1.3rem;
-    max-width: 800px;
-    margin: 0 auto;
-    line-height: 1.6;
-}
-
+/* SANAT AKIMLARI SAYFASI */
 
 #movement-gallery {
     padding: 3rem 0 5rem 0;
@@ -763,6 +713,14 @@ footer {
     font-weight: 400;
 }
 
+.no-movements-alert {
+    text-align: center;
+    width: 100%;
+    color: #888;
+    font-style: italic;
+    padding: 40px 0;
+}
+
 @media (max-width: 768px) {
     #movements-hero .page-heading {
         font-size: 3rem;
@@ -774,9 +732,6 @@ footer {
         grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
         gap: 25px;
     }
-    .movement-info h4 {
-        font-size: 1.2rem;
-    }
 }
 
 @media (max-width: 480px) {
@@ -787,17 +742,10 @@ footer {
         grid-template-columns: 1fr;
         padding: 0 10px;
     }
-    .movement-item img {
-        height: 200px;
-    }
 }
 
 
-
-
-
-
-
+/* ÜYELİK SİSTEMİ (GİRİŞ YAP / ÜYE OL) TASARIMI */
 .auth-page {
     display: flex;
     justify-content: center;
@@ -817,8 +765,6 @@ footer {
     text-align: center;
 }
 
-
-/* Sayfa başlığı (Giriş Yap / Kayıt Ol) */
 .auth-title {
     font-family: 'Montserrat', sans-serif;
     font-size: 2.5rem;
@@ -861,8 +807,6 @@ footer {
     box-shadow: 0 0 0 3px rgba(139, 195, 74, 0.2);
 }
 
-
-/* Giriş/Kayıt butonunun stil düzenlemeleri */
 .auth-btn {
     width: 100%;
     padding: 14px 20px;
@@ -890,108 +834,94 @@ footer {
     color: #8BC34A;
 }
 
+/* Mesaj Kutuları  */
+.alert { 
+    padding: 12px; 
+    border-radius: 5px; 
+    margin-bottom: 20px; 
+    text-align: center; 
+    font-size: 14px; 
+}
+
+.alert-error { 
+    background-color: #f8d7da; 
+    color: #721c24; 
+    border: 1px solid #f5c6cb; 
+}
+
+.alert-success { 
+    background-color: #d4edda; 
+    color: #155724; 
+    border: 1px solid #c3e6cb; 
+}
 
 @media (max-width: 500px) {
     .auth-container {
         padding: 30px 20px;
         margin: 0 15px;
     }
-    .auth-title {
-        font-size: 2rem;
-    }
-    .auth-form label {
-        font-size: 1rem;
-    }
-    .auth-form input {
-        font-size: 0.95rem;
-    }
-    .auth-btn {
-        font-size: 1rem;
-        padding: 12px 15px;
-    }
+    .auth-title { font-size: 2rem; }
+    .auth-form label { font-size: 1rem; }
+    .auth-btn { font-size: 1rem; padding: 12px 15px; }
 }
 
-#artwork-detail-hero {
-    background-color: #3C5A4B;
-    color: #FDFBF5;
-    text-align: center;
-    padding: 80px 0;
-    margin-bottom: 3rem;
-}
 
-#artwork-detail-hero .artwork-title {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 4.5rem;
-    font-weight: 700;
-    margin-bottom: 15px;
-    color: #A3CC81;
-    text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.4);
-    line-height: 1.1;
-}
 
-#artwork-detail-hero .artwork-meta {
+/* 16. ESER DETAY */
+
+#eser-detay-hero .artwork-meta {
     font-size: 1.4rem;
-    color: #F5F0E1;
+    color: #155724;
     font-weight: 300;
 }
 
-#artwork-detail-hero .artwork-meta a {
-    color: #A3CC81;
-    text-decoration: underline;
-}
-
-#artwork-detail-hero .artwork-meta a:hover {
-    color: #8BC34A;
-}
-
-#artwork-content {
+#artwork-content { 
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    align-items: center; 
+    gap: 30px;
     padding-bottom: 5rem;
-}
-
-.artwork-main-image {
-    text-align: center;
-    margin-bottom: 30px;
+    max-width: 900px; 
+    margin: 0 auto;  
 }
 
 .artwork-main-image img {
-    max-width: 90%;
+    width: 90%;
+    max-width: 450px !important; 
     height: auto;
     border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-    transition: transform 0.4s ease-out;
-}
-
-.artwork-main-image img:hover {  /* Görsele hover yapıldığında zoom efekti */
-    transform: scale(1.01);
+    box-shadow: 0 10px 30px lch(0% 0 0 / 0.15);
+    display: inline-block; 
 }
 
 .artwork-description h2 {
     font-family: 'Montserrat', sans-serif;
-    font-size: 2.8rem;
+    font-size: 2.2rem;
     color: #2E4032;
-    margin-bottom: 25px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #e0e0e0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #8BC34A; 
+    display: inline-block;
+    padding-bottom: 5px;
 }
 
-.artwork-description p {
+.description-text {
     font-size: 1.1rem;
     line-height: 1.8;
     color: #444;
-    margin-bottom: 20px;
+    text-align: justify; 
 }
 
-#comments-section {
-    margin-top: 5rem;
-    padding-top: 3rem;
-    border-top: 1px solid #e0e0e0;
+
+
+/**** Yorumlar Bölümü Genel ****/
+
+.yorum-alani-konteyner {
+    max-width: 800px;
+    margin: 0 auto 5rem auto;
+    padding: 0 20px;
 }
 
-/* Yorumlar bölümü başlığı */
-#comments-section h3 {
+.yorum-basligi-vurgu {
     font-family: 'Montserrat', sans-serif;
     font-size: 2.5rem;
     color: #2E4032;
@@ -999,20 +929,16 @@ footer {
     text-align: center;
 }
 
-.comments-list {
-    margin-bottom: 40px;
-}
-
-.comment-item {
+.yorum-karti-yeni {
     background-color: #fff;
     border: 1px solid #eee;
-    border-radius: 10px;
-    padding: 25px;
-    margin-bottom: 20px;
+    border-radius: 10px; 
+    padding: 25px;  
+    margin-bottom: 20px; 
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
-.comment-header {
+.yorum-ust-bilgi {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1021,573 +947,355 @@ footer {
     padding-bottom: 10px;
 }
 
-.comment-author {
-    font-weight: 600;
+.yorum-ust-bilgi strong {
     color: #3C5A4B;
     font-size: 1.05rem;
 }
 
-.comment-author i {
-    margin-right: 8px;
-    color: #8BC34A;
-}
-
-.comment-date {
-    font-size: 0.9rem;
-    color: #777;
-}
-
-.comment-text {
+.yorum-metni-icerik {
     font-size: 1rem;
     line-height: 1.7;
     color: #555;
 }
 
-.comment-form-container {
+/* Yorum Formu Tasarımı */
+.yorum-form-cercevesi {
     background-color: #F5F0E1;
     padding: 35px;
     border-radius: 12px;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    margin-top: 40px;
 }
 
-.comment-form-container h3 {
+.yorum-form-baslik {
     font-size: 2rem;
     color: #2E4032;
     margin-bottom: 30px;
     text-align: center;
+    font-family: 'Montserrat', sans-serif;
 }
 
-.comment-form .form-group {
+.form-input-grup {
     margin-bottom: 20px;
 }
 
-.comment-form label {
-    display: block;
-    font-size: 1.05rem;
-    color: #333;
-    margin-bottom: 8px;
-    font-weight: 600;
-}
-
-.comment-form input[type="text"],
-.comment-form input[type="email"],
-.comment-form textarea {
+.form-textarea-elemani { 
     width: 100%;
     padding: 12px 15px;
     border: 1px solid #ddd;
     border-radius: 8px;
     font-size: 1rem;
-    color: #333;
     background-color: #fff;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.comment-form textarea {
     resize: vertical;
 }
 
-.comment-form input:focus,
-.comment-form textarea:focus {
-    border-color: #8BC34A;
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(139, 195, 74, 0.2);
+.input-salt-okunur { 
+    background-color: #eee !important;
+    cursor: not-allowed;
+    color: #777;
+    border: 1px solid #ccc;
+    padding: 10px;
+    width: 100%;
+    border-radius: 8px;
 }
 
-.comment-form .btn-primary {
+.yorum-gonder-butonu-buyuk {
     display: block;
     width: 100%;
     padding: 14px 20px;
+    background-color: #2d4115;
+    color: #fff;
     font-size: 1.15rem;
-    margin-top: 25px;
     font-weight: 700;
     border: none;
+    border-radius: 8px;
     cursor: pointer;
+    transition: 0.3s;
 }
-@media (max-width: 992px) {
-    #artwork-detail-hero .artwork-title {
-        font-size: 3.5rem;
-    }
-    #artwork-detail-hero .artwork-meta {
-        font-size: 1.2rem;
-    }
-    .artwork-description h2, #comments-section h3, .comment-form-container h3 {
-        font-size: 2.2rem;
-    }
+
+.yorum-gonder-butonu-buyuk:hover {
+    background-color: #4a7618;
 }
 
 @media (max-width: 768px) {
-    #artwork-detail-hero .artwork-title {
-        font-size: 2.8rem;
-    }
-    #artwork-detail-hero .artwork-meta {
-        font-size: 1rem;
-    }
-    .artwork-main-image img {
-        max-width: 100%;
-    }
-    .artwork-description h2, #comments-section h3, .comment-form-container h3 {
-        font-size: 1.8rem;
-    }
-    .comment-item {
-        padding: 20px;
-    }
-    .comment-form-container {
-        padding: 25px;
-    }
-}
-
-@media (max-width: 480px) {
-    #artwork-detail-hero .artwork-title {
-        font-size: 2rem;
-    }
-    #artwork-detail-hero .artwork-meta {
-        font-size: 0.9rem;
-    }
-    .artwork-description h2, #comments-section h3, .comment-form-container h3 {
-        font-size: 1.5rem;
-    }
-    .comment-form label {
-        font-size: 0.95rem;
-    }
-    .comment-form input, .comment-form textarea, .comment-form .btn-primary {
-        font-size: 0.9rem;
-        padding: 10px 12px;
-    }
+    #eser-detay-hero .artwork-title { font-size: 2.5rem; }
+    .yorum-basligi-vurgu { font-size: 1.8rem; }
+    .yorum-form-cercevesi { padding: 20px; }
 }
 
 
 
-/* Sanatçı Detay Sayfası Stilleri */
-#artist-detail-hero {
-    background: linear-gradient(135deg, #3C5A4B 0%, #2E4032 100%);
-    color: #FDFBF5;
-    text-align: center;
-    padding: 80px 0;
-    margin-bottom: 3rem;
-    position: relative;
-    overflow: hidden;
+
+
+
+/* SANATÇI DETAY SAYFASI */
+
+#artist-detail-header {
+    padding: 40px 0 20px 0;
+    text-align: left; 
 }
 
-#artist-detail-hero .container {
-    position: relative;
-    z-index: 2;
-}
-
-.artist-hero-image {
-    width: 180px;
-    height: 180px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 5px solid #A3CC81;
-    margin-bottom: 25px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
-    transition: transform 0.4s ease-out;
-}
-
-.artist-hero-image:hover {
-    transform: scale(1.05) rotate(-3deg);
-}
-
-.artist-name {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 4.5rem;
-    font-weight: 700;
-    margin-bottom: 10px;
-    color: #A3CC81;
-    text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.4);
-    line-height: 1.1;
-}
-
-.artist-lifespan {
-    font-size: 1.5rem;
-    color: #F5F0E1;
-    font-weight: 300;
-    margin-bottom: 20px;
-}
-
-.artist-intro {
-    font-size: 1.2rem;
-    max-width: 800px;
-    margin: 0 auto 30px auto;
-    line-height: 1.7;
-    color: #FDFBF5;
-}
-
-/* Biyografi Bölümü Stilleri */
-
-#artist-biography {
-    padding-bottom: 5rem;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-}
-
-.biography-content {
-    flex: 2;
-    min-width: 60%;
-    padding-right: 40px;
-}
-
-.biography-content h2, #artist-featured-artworks h3, #artist-comments-section h3 {
+.artist-main-title {
     font-family: 'Montserrat', sans-serif;
     font-size: 2.8rem;
-    color: #2E4032;
-    margin-bottom: 25px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #e0e0e0;
+    color: #333;
+    font-weight: 700;
+    margin-bottom: 5px;
 }
 
-.biography-content p {
+.artist-main-meta {
     font-size: 1.1rem;
+    color: #666;
+}
+
+.artist-detail-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.artist-image-box img {
+    max-width: 400px;
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.artist-info-text {
+    width: 100%;
+    max-width: 900px;
+}
+
+.artist-info-text h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.8rem;
+    color: #2E4032;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #2a450c;
+    display: inline-block;
+}
+
+.bio-paragraph {
     line-height: 1.8;
     color: #444;
-    margin-bottom: 20px;
     text-align: justify;
 }
 
-.artist-featured-artworks {
-    flex: 1;
-    min-width: 300px;
-    padding-left: 40px;
-    border-left: 1px solid #e0e0e0; 
+
+.artist-works-grid-section {
+    margin-top: 60px;
+    padding-bottom: 40px;
 }
 
-.artist-featured-artworks h3 {
-    font-size: 2.2rem;
-    text-align: center;
-    border-bottom: none; 
-}
-
-.artwork-grid-mini {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 20px;
-    margin-top: 30px;
-}
-
-.artwork-item-mini {
-    background-color: #fff;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    text-align: center;
-}
-
-.artwork-item-mini:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-}
-
-.artwork-item-mini a {
-    display: block;
-    color: inherit;
-    text-decoration: none;
-}
-
-.artwork-item-mini img {
-    width: 100%;
-    height: 150px;
-    object-fit: cover;
-    display: block;
-    border-bottom: 1px solid #eee;
-    transition: transform 0.4s ease-out;
-}
-
-.artwork-item-mini:hover img {
-    transform: scale(1.03);
-}
-
-.artwork-item-mini h4 {
+.section-divider-title { 
     font-family: 'Montserrat', sans-serif;
-    font-size: 1.1rem;
-    margin: 15px 10px;
-    color: #3C5A4B;
-    font-weight: 600;
+    font-size: 1.8rem;
+    color: #2E4032;
+    margin-bottom: 30px;
+    font-weight: 700;
 }
 
+.artist-works-flex {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 350px)); 
+    gap: 30px;
+    justify-content: flex-start; 
+    margin-top: 20px;
+}
 
-
-#artist-comments-section {
-    margin-top: 5rem;
-    padding-top: 3rem;
-    border-top: 1px solid #e0e0e0;
+.mini-work-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border: 1px solid #eee;
+    transition: transform 0.3s ease; 
     width: 100%; 
 }
 
-#artist-comments-section h3 {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 2.5rem;
-    color: #2E4032;
-    margin-bottom: 30px;
+.mini-work-image-wrapper {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    background-color: #f9f9f9;
+}
+
+.mini-work-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.mini-work-info {
+    padding: 15px;
     text-align: center;
+    border-top: 1px solid #f0f0f0;
 }
 
-@media (max-width: 992px) {
-    #artist-detail-hero .artist-name {
-        font-size: 3.5rem;
-    }
-    #artist-detail-hero .artist-lifespan {
-        font-size: 1.2rem;
-    }
-    #artist-biography {
-        flex-direction: column;
-    }
-    .biography-content {
-        padding-right: 0;
-        margin-bottom: 50px;
-    }
-    .artist-featured-artworks {
-        padding-left: 0;
-        border-left: none;
-        border-top: 1px solid #e0e0e0;
-        padding-top: 30px;
-    }
-    .biography-content h2, #artist-featured-artworks h3, #artist-comments-section h3 {
-        font-size: 2.2rem;
-    }
-    .artwork-grid-mini {
-        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    }
-}
-
-/* Responsive görünüm için stil düzenlemeleri */
-@media (max-width: 768px) {
-    #artist-detail-hero .artist-name {
-        font-size: 2.8rem;
-    }
-    #artist-detail-hero .artist-lifespan {
-        font-size: 1rem;
-    }
-    .artist-hero-image {
-        width: 140px;
-        height: 140px;
-    }
-    .biography-content h2, #artist-featured-artworks h3, #artist-comments-section h3 {
-        font-size: 1.8rem;
-    }
-    .biography-content p {
-        font-size: 1rem;
-    }
+.mini-work-info h4 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    color: #333;
 }
 
 @media (max-width: 480px) {
-    #artist-detail-hero .artist-name {
-        font-size: 2rem;
-    }
-    .artist-hero-image {
-        width: 120px;
-        height: 120px;
-    }
-    .biography-content h2, #artist-featured-artworks h3, #artist-comments-section h3 {
-        font-size: 1.5rem;
-    }
-    .artwork-grid-mini {
+    .artist-works-flex {
         grid-template-columns: 1fr;
     }
-    .artwork-item-mini img {
-        height: 180px;
-    }
-    .artwork-item-mini h4 {
-        font-size: 1rem;
-    }
 }
 
 
+/* AKIM DETAY SAYFASI */
 
-
-
-
-#movement-detail-hero {
-    background: linear-gradient(135deg, #3C5A4B 0%, #2E4032 100%);
-    color: #FDFBF5;
-    text-align: center;
-    padding: 80px 0;
-    margin-bottom: 3rem;
-    position: relative;
-    overflow: hidden;
+.artist-detail-header {
+    padding: 40px 0 20px 0;
+    text-align: left;
 }
 
-#movement-detail-hero .container {
-    position: relative;
-    z-index: 2;
-}
-
-.movement-hero-image {
-    width: 250px;
-    height: 150px;
-    object-fit: cover;
-    border-radius: 12px;
-    border: 5px solid #A3CC81;
-    margin-bottom: 25px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
-    transition: transform 0.4s ease-out;
-}
-
-.movement-hero-image:hover {
-    transform: scale(1.05);
-}
-
-.movement-title {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 4.5rem;
-    font-weight: 700;
-    margin-bottom: 10px;
-    color: #A3CC81;
-    text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.4);
-    line-height: 1.1;
-}
-
-.movement-period {
-    font-size: 1.5rem;
-    color: #F5F0E1;
-    font-weight: 300;
-    margin-bottom: 20px;
-}
-
-.movement-intro {
-    font-size: 1.2rem;
-    max-width: 800px;
-    margin: 0 auto 30px auto;
-    line-height: 1.7;
-    color: #FDFBF5;
-}
-
-#movement-content-section {
-    padding-bottom: 5rem;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-}
-
-.movement-main-info {
-    flex: 2;
-    min-width: 60%;
-    padding-right: 40px;
-}
-
-.movement-main-info h2, #movement-featured-artworks h3, #movement-comments-section h3 {
+.artist-main-title {
     font-family: 'Montserrat', sans-serif;
     font-size: 2.8rem;
-    color: #2E4032;
-    margin-bottom: 25px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #e0e0e0;
+    color: #333;
+    font-weight: 700;
+    margin-bottom: 5px;
 }
 
-.movement-main-info p {
+.artist-main-meta {
     font-size: 1.1rem;
+    color: #666;
+}
+
+.artist-detail-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.artist-image-box img {
+    max-width: 450px;
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    display: block;
+    margin: 0 auto;
+}
+
+.artist-info-text {
+    width: 100%;
+    max-width: 900px;
+    text-align: left; 
+}
+
+.artist-info-text h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.8rem;
+    color: #2E4032;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #8BC34A;
+    display: inline-block;
+}
+
+.bio-paragraph {
     line-height: 1.8;
     color: #444;
-    margin-bottom: 20px;
     text-align: justify;
 }
 
-.movement-featured-artworks {
-    flex: 1; 
-    min-width: 300px;
-    padding-left: 40px;
-    border-left: 1px solid #e0e0e0;
+/* Öne Çıkan Eserler Galerisi */
+
+.artist-works-grid-section {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid #eee;
 }
 
-.movement-featured-artworks h3 {
+.section-divider-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.8rem;
+    color: #2E4032;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+.artist-works-flex {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.mini-work-card {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+    border: 1px solid #eee;
+}
+
+.mini-work-card:hover { transform: translateY(-8px); }
+
+.mini-work-image-wrapper { width: 100%; height: 220px; overflow: hidden; }
+
+.mini-work-image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+.mini-work-info { padding: 15px; text-align: center; }
+
+
+/* ARAMA SONUÇLARI SAYFASI TASARIMI */
+
+.arama-sonuclari-bolumu {
+    padding: 60px 0;
+    min-height: 70vh;
+}
+
+.arama-ana-baslik {
+    font-family: 'Montserrat', sans-serif;
     font-size: 2.2rem;
-    text-align: center;
-    border-bottom: none;
-}
-
-.artwork-item-mini p {
-    font-size: 0.85rem;
-    color: #777;
-    margin-top: 5px;
+    color: #333;
     margin-bottom: 10px;
 }
 
-#movement-comments-section {
-    margin-top: 5rem;
-    padding-top: 3rem;
-    border-top: 1px solid #e0e0e0;
-    width: 100%;
+
+.arama-sonuc-grup {
+    margin-bottom: 60px;
 }
 
-#movement-comments-section h3 {
+.arama-sonuc-basligi {
     font-family: 'Montserrat', sans-serif;
-    font-size: 2.5rem;
+    font-size: 1.6rem;
     color: #2E4032;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #8BC34A;
+    display: inline-block;
+}
+
+/* Sonuç Bulunamadı Kutusu */
+.sonuc-bulunamadi-kutusu {
+    background: #fdfae6;
+    padding: 40px;
+    border-radius: 15px;
     text-align: center;
+    color: #666;
+    border: 2px dashed #8BC34A;
+    margin-top: 30px;
 }
 
-
-
-
-
-
-@media (max-width: 992px) {
-    #movement-detail-hero .movement-title {
-        font-size: 3.5rem;
-    }
-    #movement-detail-hero .movement-period {
-        font-size: 1.2rem;
-    }
-    #movement-content-section {
-        flex-direction: column;
-    }
-    .movement-main-info {
-        padding-right: 0;
-        margin-bottom: 50px;
-    }
-    .movement-featured-artworks {
-        padding-left: 0;
-        border-left: none;
-        border-top: 1px solid #e0e0e0;
-        padding-top: 30px;
-    }
-    .movement-main-info h2, #movement-featured-artworks h3, #movement-comments-section h3 {
-        font-size: 2.2rem;
-    }
-    .artwork-grid-mini {
-        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    }
+.yeni-arama-linki {
+    display: inline-block;
+    margin-top: 15px;
+    color: #2E4032;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
 }
 
-@media (max-width: 768px) {
-    #movement-detail-hero .movement-title {
-        font-size: 2.8rem;
-    }
-    #movement-detail-hero .movement-period {
-        font-size: 1rem;
-    }
-    .movement-hero-image {
-        width: 200px;
-        height: 120px;
-    }
-    .movement-main-info h2, #movement-featured-artworks h3, #movement-comments-section h3 {
-        font-size: 1.8rem;
-    }
-    .movement-main-info p {
-        font-size: 1rem;
-    }
-}
-
-@media (max-width: 480px) {
-    #movement-detail-hero .movement-title {
-        font-size: 2rem;
-    }
-    .movement-hero-image {
-        width: 180px;
-        height: 100px;
-    }
-    .movement-main-info h2, #movement-featured-artworks h3, #movement-comments-section h3 {
-        font-size: 1.5rem;
-    }
-    .artwork-grid-mini {
-        grid-template-columns: 1fr;
-    }
-    .artwork-item-mini img {
-        height: 180px;
-    }
-    .artwork-item-mini h4 {
-        font-size: 1rem;
-    }
+.yeni-arama-linki:hover {
+    color: #8BC34A;
+    transform: scale(1.05);
 }

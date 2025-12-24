@@ -1,3 +1,10 @@
+<?php 
+session_start(); 
+if (isset($_SESSION['user_id'])) {
+    header("Location: index.php");
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -21,14 +28,22 @@
                 </ul>
             </nav>
             <div class="header-actions">
-                <div class="search-box">
+                <div class="arama-kutusu">
                     <form action="arama_sonuclari.php" method="GET">
-                        <input type="text" name="query" placeholder="Ara...">
-                        <button type="submit" aria-label="Arama Yap">🔍</button>
+                      <input type="text" name="query" placeholder="Ara...">
+                      <button type="submit">🔍</button>
                     </form>
                 </div>
-                <a href="giris_yap.php" class="btn-outline">Giriş Yap</a>
-                <a href="uye_ol.php" class="btn-primary">Üye Ol</a>
+                
+                <?php if(isset($_SESSION['user_id'])): ?>
+                    <div class="kullanici-menusu">
+                        <span class="kullanici-karsilama">👤 <?php echo htmlspecialchars($_SESSION['username']); ?></span>
+                        <a href="cikis_yap.php" class="kucuk-cikis-butonu">Çıkış Yap</a>
+                    </div>
+                <?php else: ?>
+                    <a href="giris_yap.php" class="btn-outline">Giriş Yap</a>
+                    <a href="uye_ol.php" class="btn-primary">Üye Ol</a>
+                <?php endif; ?>
             </div>
         </div>
     </header>
@@ -36,7 +51,22 @@
     <main class="auth-page">
         <div class="auth-container">
             <h2 class="auth-title">Üye Ol</h2>
-            <form action="register_process.php" method="POST" class="auth-form">
+
+            <?php 
+            if(isset($_GET['error'])) {
+                echo '<div class="alert alert-error">';
+                switch($_GET['error']) {
+                    case "sifre_uyusmuyor": echo "Girdiğiniz şifreler birbiriyle eşleşmiyor!"; break;
+                    case "kullanici_mevcut": echo "Bu kullanıcı adı veya e-posta zaten kullanımda!"; break;
+                    case "bos_alan": echo "Lütfen tüm alanları eksiksiz doldurun!"; break;
+                    case "sistem_hatasi": echo "Bir hata oluştu, lütfen teknik ekiple iletişime geçin."; break;
+                    default: echo "Bir hata oluştu."; break;
+                }
+                echo '</div>';
+            }
+            ?>
+
+            <form action="kayit_islem.php" method="POST" class="auth-form">
                 <div class="form-group">
                     <label for="username">Kullanıcı Adı</label>
                     <input type="text" id="username" name="username" required>
@@ -50,7 +80,7 @@
                     <input type="password" id="password" name="password" required>
                 </div>
                 <div class="form-group">
-                    <label for="confirm_password">Şifreyi Tekrarla</label>
+                    <label for="confirm_password">Şifre Tekrar</label>
                     <input type="password" id="confirm_password" name="confirm_password" required>
                 </div>
                 <button type="submit" class="btn-primary auth-btn">Üye Ol</button>
@@ -59,8 +89,6 @@
         </div>
     </main>
 
-
-    <!-- Footer Bölümü -->
     <footer>
         <div class="container">
             <div class="footer-content">
@@ -90,4 +118,11 @@
 
 </body>
 </html>
+
+
+
+
+
+
+
 

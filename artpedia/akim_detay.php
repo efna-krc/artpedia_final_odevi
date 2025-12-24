@@ -1,22 +1,38 @@
+<?php 
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+include("db.baglanti.php"); // Veritabanı bağlantısı
+
+
+$akim_id = isset($_GET['id']) ? (int)$_GET['id'] : 0; // akım ID alır
+
+// Akım bilgilerini çeken kısım
+$akim_sorgusu = $conn->prepare("SELECT * FROM akimlar WHERE id = ?");
+$akim_sorgusu->execute([$akim_id]);
+$akim_verisi = $akim_sorgusu->fetch(PDO::FETCH_ASSOC);
+
+if(!$akim_verisi) { die("Hata: Akım bulunamadı."); }
+
+// Yorumlar kısmı
+//akıma yapılan yorumları tarihe göre sıralar
+$yorum_listesi_sorgu = $conn->prepare("SELECT * FROM yorumlar WHERE icerik_id = ? AND kategori = 'akim' ORDER BY tarih DESC");
+$yorum_listesi_sorgu->execute([$akim_id]);
+$tum_yorumlar = $yorum_listesi_sorgu->fetchAll(PDO::FETCH_ASSOC);
+?>
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Artpedia - Dijital Sanat Galeriniz</title>
-  
- 
-    <link rel="stylesheet" href="CSS/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-</head>
+    <title><?php echo htmlspecialchars($akim_verisi['akim_adi']); ?> - Artpedia</title> 
+    <link rel="stylesheet" href="CSS/style.css?v=<?php echo time(); ?>">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+</head> 
 <body>
-
     <header>
         <div class="container">
-      
             <h1 class="logo"><a href="index.php">Artpedia</a></h1>
-            
-           
             <nav class="main-nav">
                 <ul>
                     <li><a href="index.php">Ana Sayfa</a></li>
@@ -25,109 +41,106 @@
                     <li><a href="sanat_akimlari.php">Akımlar</a></li>
                 </ul>
             </nav>
-
-            
             <div class="header-actions">
-                <div class="search-box">
+                <div class="arama-kutusu">
                     <form action="arama_sonuclari.php" method="GET">
                         <input type="text" name="query" placeholder="Ara...">
-                        <button type="submit" aria-label="Arama Yap">🔍</button>
+                        <button type="submit">🔍</button>
                     </form>
                 </div>
-
-                
-                <a href="giris_yap.php" class="btn-outline">Giriş Yap</a>
-                <a href="uye_ol.php" class="btn-primary">Üye Ol</a>
+                <?php if(isset($_SESSION['user_id'])): ?> <!-- giriş yapılıp yapılmadığını kontrol eden kısım -->
+                    <div class="kullanici-menusu">
+                        <span class="kullanici-karsilama">👤 <?php echo htmlspecialchars($_SESSION['username']); ?></span>
+                        <a href="cikis_yap.php" class="kucuk-cikis-butonu">Çıkış Yap</a>
+                    </div>
+                <?php else: ?>
+                    <a href="giris_yap.php" class="btn-outline">Giriş Yap</a>
+                    <a href="uye_ol.php" class="btn-primary">Üye Ol</a>
+                <?php endif; ?>
             </div>
         </div>
-    </header>
+    </header> 
 
+    <main class="page-top-margin">
+        <section class="container artist-detail-header"> 
+            <h1 class="artist-main-title"><?php echo htmlspecialchars($akim_verisi['akim_adi']); ?></h1> 
+            <p class="artist-main-meta"><?php echo htmlspecialchars($akim_verisi['donem']); ?> Dönemi</p>
+        </section>
 
-    <main>
-        <section id="movement-detail-hero">
-            <div class="container">
-                <img src="images/eserler/emp_izlenim.jpg" alt="Empresyonizm Akımı" class="movement-hero-image">
-                <h1 class="movement-title">Empresyonizm</h1>
-                <p class="movement-period">1870'ler – 1880'ler</p>
-                <p class="movement-intro">Fransa'da 19. yüzyılın sonlarında ortaya çıkan, ışık, renk ve an kavramını öne çıkartan etkileyici bir sanat akımıdır .</p>
+        <section class="container artist-detail-wrapper">
+            <div class="artist-image-box">
+                <img src="images/eserler/<?php echo $akim_verisi['resim_yolu']; ?>" alt="Akım Görseli">
+            </div>
+            
+            <div class="artist-info-text">
+                <h2>Akım Hakkında</h2>
+                <div class="bio-paragraph">
+                    <?php echo nl2br(htmlspecialchars($akim_verisi['aciklama'])); ?>
+                </div>
             </div>
         </section>
 
-        <section id="movement-content-section" class="container">
-            <div class="movement-main-info">
-                <h2>Akım Hakkında</h2>
-                <p>
-                    Empresyonizm (İzlenimcilik), 19. yüzyılın sonlarında Fransa'da ortaya çıkan ve sanat tarihinde çığır açan bir sanat akımıdır. Adını Claude Monet'nin "İzlenim, Gün Doğumu" (Impression, soleil levant) adlı tablosundan almıştır. Empresyonist ressamlar, stüdyo yerine açık havada (en plein air) çalışmayı tercih ederek, anlık ışık ve renk değişimlerini yakalamaya odaklandılar. Geleneksel sanatın akademik kurallarına ve detaylı çizimlere karşı çıkarak, fırça darbelerinin görünür olduğu, dinamik ve canlı yüzeyler oluşturdular.
-                </p>
-                <p>
-                    Akımın temel özellikleri arasında, nesnelerin kendisinden ziyade, ışığın nesneler üzerindeki anlık etkisini ve yarattığı "izlenimi" yansıtma çabası bulunur. Renk teorisi ve optik prensiplerine büyük önem verdiler; gölgeleri siyah yerine complementary (tamamlayıcı) renklerle oluşturdular ve parlak, saf renkleri birincil fırça darbeleriyle tuvale aktardılar. Bu sayede, izleyicinin gözünde renklerin karışmasını sağlayarak daha canlı ve ışıklı bir etki elde ettiler.
-                </p>
-                <p>
-                    Başlıca Empresyonist ressamlar arasında Claude Monet, Pierre-Auguste Renoir, Edgar Degas, Camille Pissarro, Alfred Sisley ve Berthe Morisot sayılabilir. Manzara resimleri, şehir hayatı sahneleri, portreler ve gündelik yaşamdan kesitler, bu akımın sıkça işlediği konulardı. Empresyonizm, daha sonra Neo-Empresyonizm, Post-Empresyonizm ve Kübizm gibi birçok modern sanat akımının da öncüsü olmuştur.
-                </p>
-                <p>
-                    Empresyonistlerin sanat dünyasına getirdiği yenilikler, zamanla kabul görmüş ve modern sanatın gelişiminde dönüm noktası olmuştur. Onlar, resmin sadece gerçeğin kopyalanması olmadığını, aynı zamanda sanatçının anlık duygu ve algılarının da bir ifadesi olabileceğini göstermişlerdir.
-                </p>
+        <section class="container artist-works-grid-section">
+            <h2 class="section-divider-title">Bu Akıma Ait Eserler</h2>
+            <div class="artist-works-flex">
+                <?php
+                $temiz_isim = trim($akim_verisi['akim_adi']);
+                $eser_getir = $conn->prepare("SELECT * FROM eserler WHERE akim_adi = ? LIMIT 4");
+                $eser_getir->execute([$temiz_isim]);
+                while ($eser = $eser_getir->fetch(PDO::FETCH_ASSOC)) {
+                ?>
+                    <div class="mini-work-card">
+                        <a href="eser_detay.php?id=<?php echo $eser['id']; ?>">
+                            <div class="mini-work-image-wrapper">
+                                <img src="images/eserler/<?php echo htmlspecialchars(trim($eser['resim_yolu'])); ?>" alt="Eser">
+                            </div>
+                            <div class="mini-work-info">
+                                <h4><?php echo htmlspecialchars($eser['eser_adi']); ?></h4>
+                                <p><?php echo htmlspecialchars($eser['sanatci_adi']); ?></p>
+                            </div>
+                        </a>
+                    </div>
+                <?php } ?>
+            </div>
+        </section>
+
+        <section class="yorum-alani-konteyner">
+            <h3 class="yorum-basligi-vurgu">Yorumlar (<?php echo count($tum_yorumlar); ?>)</h3>
+            <div class="yorum-listeleme-bolgesi">
+                <?php if(count($tum_yorumlar) > 0): ?>
+                    <?php foreach($tum_yorumlar as $y): ?>
+                        <div class="yorum-karti-yeni">
+                            <div class="yorum-ust-bilgi"> <!-- Yorumun üst bilgileri kısmı -->
+                                <strong>👤 <?php echo htmlspecialchars($y['kullanici_ad']); ?></strong> 
+                                <span>🗓️ <?php echo date("d.m.Y H:i", strtotime($y['tarih'])); ?></span>
+                            </div>
+                            <div class="yorum-metni-icerik"><?php echo nl2br(htmlspecialchars($y['yorum_metni'])); ?></div>
+                        </div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <p class="no-comment-text">Henüz yorum yapılmamış.</p>
+                <?php endif; ?>
             </div>
 
-            <div class="movement-featured-artworks">
-                <h3>Öne Çıkan Eserler</h3>
-                <div class="artwork-grid-mini">
-                    <div class="artwork-item-mini">
-                        <a href="eser_detay.php?id=izlenim_gun_dogumu">
-                            <img src="images/eserler/emp_izlenim.jpg" alt="İzlenim: Gün Doğumu">
-                            <h4>İzlenim: Gün Doğumu</h4>
-                            <p>Claude Monet</p>
-                        </a>
-                    </div>
-                    <div class="artwork-item-mini">
-                        <a href="eser_detay.php?id=la_grande_jatte_adasinda_pazar_ogleden_sonrasi">
-                            <img src="images/eserler/emp_la_grande_jatte_adasinda_pazar_ogleden_sonrasi.webp" alt="La Grande Jatte Adası'nda Pazar Öğleden Sonrası">
-                            <h4>La Grande Jatte Adası'nda Pazar Öğleden Sonrası</h4>
-                            <p>Georges Seurat</p>
-                        </a>
-                    </div>
-                    <div class="artwork-item-mini">
-                        <a href="eser_detay.php?id=nehir_kenari">
-                            
-                        <img src="images/eserler/emp_nehir_kenari.jpg" alt="Nehir Kenarı">
-                            <h4>Nehir Kenarı</h4>
-                            <p>Georges Seurat</p>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <section id="movement-comments-section">
-                <h3>Yorumlar (0)</h3>
-                <div class="comments-list">
-                   
-                </div>
-
-                <div class="comment-form-container">
-                    <h3>Yorumunuzu Ekleyin</h3>
-                    <form action="#" method="POST" class="comment-form">
-                        <div class="form-group">
-                            <label for="comment-name">Adınız:</label>
-                            <input type="text" id="comment-name" name="name" required>
+            <?php if(isset($_SESSION['user_id'])): ?>
+                <div class="yorum-form-cercevesi">
+                    <h4 class="yorum-form-baslik">Yorumunuzu Ekleyin</h4>
+                    <form action="yorum_ekle.php" method="POST">
+                        <input type="hidden" name="icerik_id" value="<?php echo $akim_verisi['id']; ?>">
+                        <input type="hidden" name="kategori" value="akim">
+                        <div class="form-input-grup">
+                            <input type="text" class="input-salt-okunur" value="<?php echo htmlspecialchars($_SESSION['username']); ?>" readonly>
                         </div>
-                        <div class="form-group">
-                            <label for="comment-email">E-posta (Gizli Kalacaktır):</label>
-                            <input type="email" id="comment-email" name="email">
+                        <div class="form-input-grup">
+                            <textarea name="yorum" rows="5" class="form-textarea-elemani" placeholder="Düşüncelerinizi paylaşın..." required></textarea>
                         </div>
-                        <div class="form-group">
-                            <label for="comment-text">Yorumunuz:</label>
-                            <textarea id="comment-text" name="comment" rows="6" required></textarea>
-                        </div>
-                        <button type="submit" class="btn-primary">Yorum Yap</button>
+                        <button type="submit" class="yorum-gonder-butonu-buyuk">Gönder</button>
                     </form>
                 </div>
-            </section>
+            <?php endif; ?>
         </section>
     </main>
-
-    <!-- Footer Bölümü -->
-    <footer>
+     <footer>
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section about-us">
@@ -142,20 +155,16 @@
                         <li><a href="sanat_akimlari.php">Sanat Akımları</a></li>
                     </ul>
                 </div>
-               
                 <div class="footer-section contact-info">
                     <h4>Bize Ulaşın</h4>
                     <p>E-posta: info@artpedia.com</p>
                     <p>Telefon: +90 546 261 81 25</p>
                 </div>
             </div>
-
-             <!-- Telif hakkı metni -->
             <div class="footer-bottom">
                 <p>&copy; <?php echo date("Y"); ?> Artpedia. Tüm Hakları Saklıdır.</p>
             </div>
         </div>
     </footer>
-
 </body>
 </html>

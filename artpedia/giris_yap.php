@@ -1,3 +1,10 @@
+<?php 
+session_start(); 
+if (isset($_SESSION['user_id'])) {
+    header("Location: index.php");
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -21,10 +28,10 @@
                 </ul>
             </nav>
             <div class="header-actions">
-                <div class="search-box">
+                <div class="arama-kutusu">
                     <form action="arama_sonuclari.php" method="GET">
-                        <input type="text" name="query" placeholder="Ara...">
-                        <button type="submit" aria-label="Arama Yap">🔍</button>
+                      <input type="text" name="query" placeholder="Ara...">
+                      <button type="submit">🔍</button>
                     </form>
                 </div>
                 <a href="giris_yap.php" class="btn-outline">Giriş Yap</a>
@@ -36,7 +43,20 @@
     <main class="auth-page">
         <div class="auth-container">
             <h2 class="auth-title">Giriş Yap</h2>
-            <form action="login_process.php" method="POST" class="auth-form">
+
+            <?php 
+            if(isset($_GET['error'])) {
+                echo '<div class="alert alert-error">';
+                if($_GET['error'] == "hatali_bilgi") echo "E-posta veya şifre hatalı!";
+                if($_GET['error'] == "bos_alan") echo "Lütfen tüm alanları doldurun!";
+                echo '</div>';
+            }
+            if(isset($_GET['status']) && $_GET['status'] == "kayit_basarili") {
+                echo '<div class="alert alert-success">Kaydınız başarıyla tamamlandı! Giriş yapabilirsiniz.</div>';
+            }
+            ?>
+
+            <form action="giris_islem.php" method="POST" class="auth-form">
                 <div class="form-group">
                     <label for="email">E-posta Adresi</label>
                     <input type="email" id="email" name="email" required>
@@ -51,10 +71,7 @@
         </div>
     </main>
 
-
-
-    <!-- Footer Bölümü -->
-    <footer>
+   <footer>
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section about-us">
@@ -80,6 +97,5 @@
             </div>
         </div>
     </footer>
-
 </body>
 </html>
